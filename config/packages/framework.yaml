@@ -11,6 +11,8 @@ framework:
     form: true
     validation:
         enable_attributes: true
+    property_info:
+        with_constructor_extractor: true
     session:
         handler_id: null
         save_path: '%kernel.project_dir%/var/sessions/%kernel.environment%'

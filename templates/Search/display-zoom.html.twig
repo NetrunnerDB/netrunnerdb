@@ -247,7 +247,7 @@
                         Deck size: {{ card.minimumdecksize }}
                         &bull;
                         Influence:
-                        {% if card.influencelimit ?? 0 == 0 %}&#8734;{% else %}{{ card.influencelimit }}{% endif %}
+                        {% if (card.influencelimit ?? 0) == 0 %}&#8734;{% else %}{{ card.influencelimit }}{% endif %}
                         {% if card.side_code == "runner" %}
                             &bull;
                             Link: {{ card.baselink }}

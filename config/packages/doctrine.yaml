@@ -10,8 +10,9 @@ doctrine:
             charset: utf8mb4
             collate: utf8mb4_unicode_ci
     orm:
-        auto_generate_proxy_classes: true
-        enable_lazy_ghost_objects: true
+        enable_native_lazy_objects: true
+        controller_resolver:
+            auto_mapping: false
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
         auto_mapping: false
         mappings:

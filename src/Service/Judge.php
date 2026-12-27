@@ -74,7 +74,7 @@ class Judge
                 continue;
             }
             if ($type == "Ice") {
-                $keywords = explode(" - ", $card->getKeywords());
+                $keywords = explode(" - ", $card->getKeywords() ?? '');
                 if (in_array("Barrier", $keywords)) {
                     $type = "Barrier";
                 }
@@ -86,7 +86,7 @@ class Judge
                 }
             }
             if ($type == "Program") {
-                $keywords = explode(" - ", $card->getKeywords());
+                $keywords = explode(" - ", $card->getKeywords() ?? '');
                 if (in_array("Icebreaker", $keywords)) {
                     $type = "Icebreaker";
                 }
@@ -183,7 +183,7 @@ class Judge
             // 6 or more non-alliance cards of the same faction
             $targets = array_filter($slots, function ($potentialTarget) use ($card) {
                 /** @var SlotInterface $potentialTarget */
-                return $potentialTarget->getCard()->getFaction()->getId() === $card->getFaction()->getId() && strpos($potentialTarget->getCard()->getKeywords(), 'Alliance') === false;
+                return $potentialTarget->getCard()->getFaction()->getId() === $card->getFaction()->getId() && strpos($potentialTarget->getCard()->getKeywords() ?? '', 'Alliance') === false;
             });
             if ($this->countCards($targets, true) >= 6) {
                 return 0;
