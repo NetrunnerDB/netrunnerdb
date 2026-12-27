@@ -20,13 +20,14 @@ class TagController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function addAction(Request $request, EntityManagerInterface $entityManager)
     {
-        $list_uuid = $request->get('uuids');
+        $post = $request->request->all();
+        $list_uuid = $post['uuids'] ?? '';
         if (!is_array($list_uuid)) {
-            $list_uuid = explode(' ', $list_uuid);
+            $list_uuid = explode(' ', (string) $list_uuid);
         }
-        $list_tag = $request->get('tags');
+        $list_tag = $post['tags'] ?? '';
         if (!is_array($list_tag)) {
-            $list_tag = explode(' ', $list_tag);
+            $list_tag = explode(' ', (string) $list_tag);
         }
 
         $list_tag = array_map(function ($tag) {
@@ -65,8 +66,8 @@ class TagController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function removeAction(Request $request, EntityManagerInterface $entityManager)
     {
-        $list_uuid = $request->get('uuids');
-        $list_tag = $request->get('tags');
+        $list_uuid = $request->request->all('uuids');
+        $list_tag = $request->request->all('tags');
 
         $response = ["success" => true];
         /** @var User $user */
@@ -98,7 +99,7 @@ class TagController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function clearAction(Request $request, EntityManagerInterface $entityManager)
     {
-        $list_uuid = $request->get('uuids');
+        $list_uuid = $request->request->all('uuids');
 
         $response = ["success" => true];
         /** @var User $user */
