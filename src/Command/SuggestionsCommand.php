@@ -93,7 +93,8 @@ class SuggestionsCommand extends Command
 
         foreach ($decklists as $decklist_id) {
             // numeric array of card ids found in the decklist
-            $slots = $stmt->executeQuery([$decklist_id['id']])->fetchAllAssociative();
+            $stmt->bindValue(1, $decklist_id['id']);
+            $slots = $stmt->executeQuery()->fetchAllAssociative();
 
             // for each pair of card id found in $slots, we add 1 in the correct spot in $matrix
             for ($i = 0; $i < count($slots); $i++) {

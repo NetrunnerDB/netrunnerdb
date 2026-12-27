@@ -36,7 +36,7 @@ class LegalityActiveMwlCommand extends Command
         $qb = $this->entityManager->createQueryBuilder();
         $qb->select('m')
                 ->from(Mwl::class, 'm')
-                ->orderBy('m.dateStart', 'DESC');
+                ->orderBy('m.dateStart', \SortDirection::Descending);
         $query = $qb->getQuery();
 
         /** @var Mwl[] $list */

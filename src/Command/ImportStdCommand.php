@@ -484,7 +484,7 @@ class ImportStdCommand extends Command
     protected function copyFieldValueToEntity($entity, string $entityName, string $fieldName, $newJsonValue)
     {
         $metadata = $this->entityManager->getClassMetadata($entityName);
-        $type = $metadata->fieldMappings[$fieldName]['type'];
+        $type = $metadata->fieldMappings[$fieldName]->type;
 
         // new value, by default what json gave us is the correct typed value
         $newTypedValue = $newJsonValue;
