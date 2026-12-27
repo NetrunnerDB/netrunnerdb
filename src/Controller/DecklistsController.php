@@ -148,7 +148,7 @@ class DecklistsController extends AbstractController
         $nbpages = min(10, ceil($maxcount / $limit));
         $nextpage = min($nbpages, $currpage + 1);
 
-        $route = $request->get('_route');
+        $route = $request->attributes->get('_route');
 
         $params = $request->query->all();
         $params['type'] = $type;

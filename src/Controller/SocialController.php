@@ -467,7 +467,7 @@ class SocialController extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        $decklist_uuid = $request->get('uuid');
+        $decklist_uuid = $request->request->get('uuid');
 
         /** @var Decklist|null $decklist */
         $decklist = $entityManager->getRepository(Decklist::class)->findOneBy(["uuid" => $decklist_uuid]);
@@ -523,13 +523,13 @@ class SocialController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $decklist_uuid = $request->get('uuid');
+        $decklist_uuid = $request->request->get('uuid');
         $decklist = $entityManager->getRepository(Decklist::class)->findOneBy(["uuid" => $decklist_uuid]);
         if (!$decklist instanceof Decklist) {
             throw $this->createNotFoundException();
         }
 
-        $comment_text = trim($request->get('comment'));
+        $comment_text = trim((string) $request->request->get('comment', ''));
         if (!empty($comment_text)) {
             $comment_text = preg_replace(
                 '%(?<!\()\b(?:(?:https?|ftp)://)(?:((?:(?:[a-z\d\x{00a1}-\x{ffff}]+-?)*[a-z\d\x{00a1}-\x{ffff}]+)(?:\.(?:[a-z\d\x{00a1}-\x{ffff}]+-?)*[a-z\d\x{00a1}-\x{ffff}]+)*(?:\.[a-z\x{00a1}-\x{ffff}]{2,6}))(?::\d+)?)(?:[^\s]*)?%iu',
@@ -639,7 +639,7 @@ class SocialController extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        $decklist_uuid = $request->get('uuid');
+        $decklist_uuid = $request->request->get('uuid');
 
         /** @var Decklist|null $decklist */
         $decklist = $entityManager->getRepository(Decklist::class)->findOneBy(["uuid" => $decklist_uuid]);
@@ -1160,7 +1160,7 @@ class SocialController extends AbstractController
         $nbpages = min(10, ceil($maxcount / $limit));
         $nextpage = min($nbpages, $currpage + 1);
 
-        $route = $request->get('_route');
+        $route = $request->attributes->get('_route');
 
         $pages = [];
         for ($page = 1; $page <= $nbpages; $page++) {
@@ -1239,7 +1239,7 @@ class SocialController extends AbstractController
         $nbpages = min(10, ceil($maxcount / $limit));
         $nextpage = min($nbpages, $currpage + 1);
 
-        $route = $request->get('_route');
+        $route = $request->attributes->get('_route');
 
         $pages = [];
         for ($page = 1; $page <= $nbpages; $page++) {

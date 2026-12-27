@@ -50,7 +50,7 @@ class DefaultController extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        $username = TextProcessor::sanitizeString($request->get('username'));
+        $username = TextProcessor::sanitizeString($request->request->get('username'));
         if ($username !== $user->getUsername()) {
             $user_existing = $entityManager->getRepository(User::class)->findOneBy(['username' => $username]);
 
@@ -63,19 +63,19 @@ class DefaultController extends AbstractController
             $user->setUsername($username);
         }
 
-        $email = TextProcessor::sanitizeString($request->get('email'));
+        $email = TextProcessor::sanitizeString($request->request->get('email'));
         if ($email !== $user->getEmail()) {
             $user->setEmail($email);
         }
 
-        $resume = TextProcessor::sanitizeString($request->get('resume'));
-        $faction_code = TextProcessor::sanitizeString($request->get('user_faction_code'));
-        $notifAuthor = $request->get('notif_author') ? true : false;
-        $notifCommenter = $request->get('notif_commenter') ? true : false;
-        $notifMention = $request->get('notif_mention') ? true : false;
-        $shareDecks = $request->get('share_decks') ? true : false;
-        $autoloadImages = $request->get('autoload_images') ? true : false;
-        $useNewSearch = $request->get('use_new_search') ? true : false;
+        $resume = TextProcessor::sanitizeString($request->request->get('resume'));
+        $faction_code = TextProcessor::sanitizeString($request->request->get('user_faction_code'));
+        $notifAuthor = $request->request->get('notif_author') ? true : false;
+        $notifCommenter = $request->request->get('notif_commenter') ? true : false;
+        $notifMention = $request->request->get('notif_mention') ? true : false;
+        $shareDecks = $request->request->get('share_decks') ? true : false;
+        $autoloadImages = $request->request->get('autoload_images') ? true : false;
+        $useNewSearch = $request->request->get('use_new_search') ? true : false;
 
         $user->setFaction($faction_code);
         $user->setResume($resume);

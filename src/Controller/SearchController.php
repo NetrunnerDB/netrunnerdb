@@ -341,8 +341,8 @@ class SearchController extends AbstractController
                 'sort'          => $sort,
                 'page'          => $page,
                 'locale'        => $locale,
-                '_route'        => $request->get('_route'),
-                '_route_params' => $request->get('_route_params'),
+                '_route'        => $request->attributes->get('_route'),
+                '_route_params' => $request->attributes->get('_route_params'),
             ]
         );
     }

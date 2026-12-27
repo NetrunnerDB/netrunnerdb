@@ -41,7 +41,7 @@ class ReviewController extends AbstractController
             return new Response(json_encode("You must have at least one private decklist before you may write a review."));
         }
 
-        $card_id = filter_var($request->get('card_id'), FILTER_SANITIZE_NUMBER_INT);
+        $card_id = filter_var($request->request->get('card_id'), FILTER_SANITIZE_NUMBER_INT);
         /** @var Card|null $card */
         $card = $entityManager->getRepository(Card::class)->find($card_id);
         if (!$card) {
@@ -57,7 +57,7 @@ class ReviewController extends AbstractController
             return new Response(json_encode("You cannot write more than 1 review for a given card."));
         }
 
-        $review_raw = trim($request->get('review'));
+        $review_raw = trim((string) $request->request->get('review', ''));
 
         $review_raw = preg_replace(
             '%(?<!\()\b(?:(?:https?|ftp)://)(?:((?:(?:[a-z\d\x{00a1}-\x{ffff}]+-?)*[a-z\d\x{00a1}-\x{ffff}]+)(?:\.(?:[a-z\d\x{00a1}-\x{ffff}]+-?)*[a-z\d\x{00a1}-\x{ffff}]+)*(?:\.[a-z\x{00a1}-\x{ffff}]{2,6}))(?::\d+)?)(?:[^\s]*)?%iu',
@@ -98,7 +98,7 @@ class ReviewController extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        $review_id = filter_var($request->get('review_id'), FILTER_SANITIZE_NUMBER_INT);
+        $review_id = filter_var($request->request->get('review_id'), FILTER_SANITIZE_NUMBER_INT);
         /** @var Review|null $review */
         $review = $entityManager->getRepository(Review::class)->find($review_id);
         if (!$review) {
@@ -108,7 +108,7 @@ class ReviewController extends AbstractController
             throw new UnauthorizedHttpException("You cannot edit this review.");
         }
 
-        $review_raw = trim($request->get('review'));
+        $review_raw = trim((string) $request->request->get('review', ''));
 
         $review_raw = preg_replace(
             '%(?<!\()\b(?:(?:https?|ftp)://)(?:((?:(?:[a-z\d\x{00a1}-\x{ffff}]+-?)*[a-z\d\x{00a1}-\x{ffff}]+)(?:\.(?:[a-z\d\x{00a1}-\x{ffff}]+-?)*[a-z\d\x{00a1}-\x{ffff}]+)*(?:\.[a-z\x{00a1}-\x{ffff}]{2,6}))(?::\d+)?)(?:[^\s]*)?%iu',
@@ -184,7 +184,7 @@ class ReviewController extends AbstractController
     #[IsGranted('ROLE_SUPER_ADMIN')]
     public function removeAction(Request $request, EntityManagerInterface $entityManager)
     {
-        $review_id = filter_var($request->get('id'), FILTER_SANITIZE_NUMBER_INT);
+        $review_id = filter_var($request->attributes->get('id'), FILTER_SANITIZE_NUMBER_INT);
         /** @var Review|null $review */
         $review = $entityManager->getRepository(Review::class)->find($review_id);
         if (!$review) {
@@ -240,7 +240,7 @@ class ReviewController extends AbstractController
         $nbpages = min(10, ceil($maxcount / $limit));
         $nextpage = min($nbpages, $currpage + 1);
 
-        $route = $request->get('_route');
+        $route = $request->attributes->get('_route');
 
         $params = $request->query->all();
 
@@ -322,7 +322,7 @@ class ReviewController extends AbstractController
         $nbpages = min(10, ceil($maxcount / $limit));
         $nextpage = min($nbpages, $currpage + 1);
 
-        $route = $request->get('_route');
+        $route = $request->attributes->get('_route');
 
         $params = $request->query->all();
 
@@ -385,14 +385,14 @@ class ReviewController extends AbstractController
             return new Response(json_encode("You must have at least one private decklist before you may post comments."));
         }
 
-        $review_id = filter_var($request->get('comment_review_id'), FILTER_SANITIZE_NUMBER_INT);
+        $review_id = filter_var($request->request->get('comment_review_id'), FILTER_SANITIZE_NUMBER_INT);
         /** @var Review|null $review */
         $review = $entityManager->getRepository(Review::class)->find($review_id);
         if (!$review) {
             throw new BadRequestHttpException("Unable to find review.");
         }
 
-        $comment_text = trim($request->get('comment'));
+        $comment_text = trim((string) $request->request->get('comment', ''));
         $comment_text = htmlspecialchars($comment_text);
         if (!$comment_text) {
             return new Response('Your comment is empty.');

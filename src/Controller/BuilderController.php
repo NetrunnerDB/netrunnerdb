@@ -194,7 +194,7 @@ class BuilderController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function fileimportAction(Request $request, EntityManagerInterface $entityManager)
     {
-        $filetype = TextProcessor::sanitizeString($request->get('type'));
+        $filetype = TextProcessor::sanitizeString($request->request->get('type'));
         $uploadedFile = $request->files->get('upfile');
         if (!isset($uploadedFile)) {
             return new Response('No file');
@@ -642,7 +642,13 @@ class BuilderController extends AbstractController
             return new Response('You have reached the maximum number of decks allowed. Delete some decks or increase your reputation.');
         }
 
-        $id = filter_var($request->get('id'), FILTER_SANITIZE_NUMBER_INT);
+        // saveAction() is also invoked via $this->forward() from fileimportAction(), copyAction(), and duplicateAction(),
+        // which pass parameters through $request->attributes rather than POST body ($request->request).
+        $getParam = static fn (string $key, mixed $default = null) => $request->attributes->has($key)
+            ? $request->attributes->get($key)
+            : $request->request->get($key, $default);
+
+        $id = filter_var($request->request->get('id'), FILTER_SANITIZE_NUMBER_INT);
         $deck = null;
         $source_deck = null;
         if ($id) {
@@ -653,7 +659,7 @@ class BuilderController extends AbstractController
             $source_deck = $deck;
         }
 
-        $cancel_edits = (boolean) filter_var($request->get('cancel_edits'), FILTER_SANITIZE_NUMBER_INT);
+        $cancel_edits = (boolean) filter_var($request->request->get('cancel_edits'), FILTER_SANITIZE_NUMBER_INT);
         if ($cancel_edits) {
             if ($deck) {
                 $deckManager->revertDeck($deck);
@@ -662,21 +668,22 @@ class BuilderController extends AbstractController
             return $this->redirect($this->generateUrl('decks_list'));
         }
 
-        $is_copy = (boolean) filter_var($request->get('copy'), FILTER_SANITIZE_NUMBER_INT);
+        $is_copy = (boolean) filter_var($request->request->get('copy'), FILTER_SANITIZE_NUMBER_INT);
         if ($is_copy || !$id) {
             $deck = new Deck();
             $entityManager->persist($deck);
         }
 
-        $content = (array) json_decode($request->get('content'));
+        $content = (array) json_decode((string) $getParam('content', ''));
         if (!count($content)) {
             return new Response('Cannot import empty deck');
         }
-        $name = TextProcessor::sanitizeString($request->get('name'));
-        $decklist_id = intval(filter_var($request->get('decklist_id'), FILTER_SANITIZE_NUMBER_INT));
-        $description = $textProcessor->purify(trim((string) $request->get('description')));
-        $tags = explode(',', TextProcessor::sanitizeString($request->get('tags')));
-        $mwl_code = $request->get('format_casual') ? null : $request->get('mwl_code');
+        $name = TextProcessor::sanitizeString($getParam('name'));
+        $decklist_id = intval(filter_var($getParam('decklist_id'), FILTER_SANITIZE_NUMBER_INT));
+        $description = $textProcessor->purify(trim((string) $getParam('description', '')));
+        $tags = explode(',', TextProcessor::sanitizeString($getParam('tags')));
+        $raw_mwl_code = $request->request->get('format_casual') ? null : $getParam('mwl_code');
+        $mwl_code = $raw_mwl_code !== null ? (string) $raw_mwl_code : null;
 
         $deckManager->saveDeck($user, $deck, $decklist_id, $name, $description, $tags, $mwl_code, $content, $source_deck ? $source_deck : null);
 
@@ -691,8 +698,8 @@ class BuilderController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function deleteAction(Request $request, EntityManagerInterface $entityManager)
     {
-        $deck_uuid = $request->get('deck_uuid');
-        $deck = $entityManager->getRepository(Deck::class)->findOneBy(['uuid' => $request->get('deck_uuid')]);
+        $deck_uuid = $request->request->get('deck_uuid');
+        $deck = $entityManager->getRepository(Deck::class)->findOneBy(['uuid' => $deck_uuid]);
         if (!$deck instanceof Deck) {
             return $this->redirect($this->generateUrl('decks_list'));
         }
@@ -721,7 +728,7 @@ class BuilderController extends AbstractController
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function deleteListAction(Request $request, EntityManagerInterface $entityManager)
     {
-        $list_uuid = explode(',', $request->get('uuids'));
+        $list_uuid = explode(',', (string) $request->request->get('uuids', ''));
 
         /** @var User $user */
         $user = $this->getUser();
@@ -1301,7 +1308,7 @@ class BuilderController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $diff = (array) json_decode($request->get('diff'));
+        $diff = (array) json_decode((string) $request->request->get('diff', ''));
         if (count($diff) != 2) {
             throw new BadRequestHttpException("Wrong content " . json_encode($diff));
         }
