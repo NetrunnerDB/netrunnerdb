@@ -51,7 +51,7 @@ class FactionController extends AbstractController
                     ->from(Decklist::class, 'd')
                     ->where('d.identity in (:identities)')
                     ->setParameter('identities', $identitiesGroup)
-                    ->orderBy('points', 'DESC')
+                    ->orderBy('points', \SortDirection::Descending)
                     ->setMaxResults($decklists_per_id);
                 $results = $qb->getQuery()->getResult();
 

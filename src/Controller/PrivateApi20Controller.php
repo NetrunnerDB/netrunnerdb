@@ -115,7 +115,7 @@ class PrivateApi20Controller extends AbstractController
                 ->from(Deckchange::class, 'h')
                 ->where('h.deck = :deck')
                 ->andWhere('h.saved = :saved')
-                ->orderBy('h.dateCreation', 'DESC')
+                ->orderBy('h.dateCreation', \SortDirection::Descending)
                 ->setParameter('deck', $deck)
                 ->setParameter('saved', true);
             $query = $qb->getQuery();

@@ -178,14 +178,14 @@ class SearchController extends AbstractController
         $prev_pack = $em->createQueryBuilder('p')
             ->where('p.dateRelease < :date_release')
             ->setParameter('date_release', $pack->getDateRelease())
-            ->orderBy('p.dateRelease', 'DESC')
+            ->orderBy('p.dateRelease', \SortDirection::Descending)
             ->getQuery()
             ->setMaxResults(1)
             ->getOneOrNullResult();
         $next_pack = $em->createQueryBuilder('p')
             ->where('p.dateRelease > :date_release')
             ->setParameter('date_release', $pack->getDateRelease())
-            ->orderBy('p.dateRelease', 'ASC')
+            ->orderBy('p.dateRelease', \SortDirection::Ascending)
             ->getQuery()
             ->setMaxResults(1)
             ->getOneOrNullResult();
@@ -733,7 +733,7 @@ class SearchController extends AbstractController
             ->andWhere('c.position < :position')
             ->setParameter('pack', $card->getPack())
             ->setParameter('position', $card->getPosition())
-            ->orderBy('c.position', 'DESC')
+            ->orderBy('c.position', \SortDirection::Descending)
             ->getQuery()
             ->setMaxResults(1)
             ->getOneOrNullResult();
@@ -742,7 +742,7 @@ class SearchController extends AbstractController
             ->andWhere('c.position > :position')
             ->setParameter('pack', $card->getPack())
             ->setParameter('position', $card->getPosition())
-            ->orderBy('c.position', 'ASC')
+            ->orderBy('c.position', \SortDirection::Ascending)
             ->getQuery()
             ->setMaxResults(1)
             ->getOneOrNullResult();
