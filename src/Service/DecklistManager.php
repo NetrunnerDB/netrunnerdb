@@ -752,7 +752,7 @@ class DecklistManager
         // card limits
         $countDql = "SELECT COUNT(DISTINCT s)"
             . " FROM " . Decklistslot::class . " s"
-            . " JOIN " . Card::class . " c WITH s.card=c"
+            . " JOIN " . Card::class . " c ON s.card=c"
             . " WHERE s.quantity>c.deckLimit"
             . " AND s.decklist=?1";
         $countQuery = $this->entityManager->createQuery($countDql)->setParameter(1, $decklist);
@@ -764,9 +764,9 @@ class DecklistManager
         // card rotation
         $countDql = "SELECT COUNT(DISTINCT s)"
             . " FROM " . Decklistslot::class . " s"
-            . " JOIN " . Card::class . " c WITH s.card=c"
-            . " JOIN " . Pack::class . " p WITH c.pack=p"
-            . " JOIN " . Cycle::class . " y WITH p.cycle=y"
+            . " JOIN " . Card::class . " c ON s.card=c"
+            . " JOIN " . Pack::class . " p ON c.pack=p"
+            . " JOIN " . Cycle::class . " y ON p.cycle=y"
             . " WHERE y.rotated=true"
             . " AND s.decklist=?1";
         $countQuery = $this->entityManager->createQuery($countDql)->setParameter(1, $decklist);
@@ -778,7 +778,7 @@ class DecklistManager
         // mwl
         $countDql = "SELECT COUNT(DISTINCT l)"
             . " FROM " . Legality::class . " l"
-            . " JOIN " . Mwl::class . " m WITH l.mwl=m"
+            . " JOIN " . Mwl::class . " m ON l.mwl=m"
             . " WHERE m.active=true"
             . " AND l.isLegal=false"
             . " AND l.decklist=?1";

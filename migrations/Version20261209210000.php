@@ -18,6 +18,11 @@ final class Version20261209210000 extends AbstractMigration
         return 'Remove legacy DC2Type:json_array column comments from mwl.cards and user.introductions';
     }
 
+    public function isTransactional(): bool
+    {
+        return false;
+    }
+
     public function up(Schema $schema): void
     {
         $this->abortIf(
