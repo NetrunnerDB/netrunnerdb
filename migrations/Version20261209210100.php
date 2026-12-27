@@ -21,6 +21,11 @@ final class Version20261209210100 extends AbstractMigration
         return 'Convert user.roles, client.redirect_uris, and client.allowed_grant_types from PHP-serialized array to JSON';
     }
 
+    public function isTransactional(): bool
+    {
+        return false;
+    }
+
     public function preUp(Schema $schema): void
     {
         $this->assertMySqlPlatform();
