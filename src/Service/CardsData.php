@@ -771,13 +771,13 @@ class CardsData
                 $qb->orderBy('y.position')->addOrderBy('p.position')->addOrderBy('c.position');
                 break;
             case 'faction':
-                $qb->orderBy('c.side', 'DESC')->addOrderBy('c.faction')->addOrderBy('c.type');
+                $qb->orderBy('c.side', \SortDirection::Descending)->addOrderBy('c.faction')->addOrderBy('c.type');
                 break;
             case 'type':
-                $qb->orderBy('c.side', 'DESC')->addOrderBy('c.type')->addOrderBy('c.faction');
+                $qb->orderBy('c.side', \SortDirection::Descending)->addOrderBy('c.type')->addOrderBy('c.faction');
                 break;
             case 'cost':
-                $qb->orderBy('c.side', 'DESC')->addOrderBy('c.cost')->addOrderBy('c.advancementCost')->addOrderBy('c.type');
+                $qb->orderBy('c.side', \SortDirection::Descending)->addOrderBy('c.cost')->addOrderBy('c.advancementCost')->addOrderBy('c.type');
                 break;
             case 'strength':
                 $qb->orderBy('c.type')->addOrderBy('c.strength')->addOrderBy('c.agendaPoints')->addOrderBy('c.trashCost');

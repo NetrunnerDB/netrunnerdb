@@ -30,7 +30,7 @@ class RotationService
     {
         $rotation = $this->entityManager->getRepository(Rotation::class)->createQueryBuilder('r')
             ->where('r.dateStart <= CURRENT_DATE()')
-            ->orderBy('r.dateStart', 'DESC')
+            ->orderBy('r.dateStart', \SortDirection::Descending)
             ->getQuery()
             ->setMaxResults(1)
             ->getOneOrNullResult();
