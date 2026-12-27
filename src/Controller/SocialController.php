@@ -430,7 +430,7 @@ class SocialController extends AbstractController
              ORDER BY y.position ASC, p.position ASC", [$decklist_id]);
 
         $description = 'A public decklist by ' . $decklist['username'] . ".";
-        if (!empty(trim($decklist['rawdescription']))) {
+        if (!empty(trim($decklist['rawdescription'] ?? ''))) {
             $description .= "\n\nUser description:\n\n" . $decklist['rawdescription'];
         }
 
@@ -846,7 +846,7 @@ class SocialController extends AbstractController
         $content = $this->renderView('/octgn.xml.twig', [
             "identity"    => $identity,
             "rd"          => $rd,
-            "description" => strip_tags($decklist->getRawdescription()),
+            "description" => strip_tags($decklist->getRawdescription() ?? ''),
         ]);
 
         $response->headers->set('Content-Type', 'application/octgn');

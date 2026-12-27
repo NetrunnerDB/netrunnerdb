@@ -332,7 +332,7 @@ class Decklist implements NormalizableInterface, TimestampableInterface
     }
 
     /**
-     * @return string
+     * @return string|null
      */
     public function getRawdescription()
     {

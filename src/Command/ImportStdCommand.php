@@ -779,7 +779,7 @@ class ImportStdCommand extends Command
             'faction_cost',
         ];
 
-        if (strstr($card->getKeywords(), 'Icebreaker') !== false) {
+        if (strstr($card->getKeywords() ?? '', 'Icebreaker') !== false) {
             $mandatoryKeys[] = 'strength';
         }
 
